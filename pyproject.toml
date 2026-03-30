@@ -1,0 +1,37 @@
+[project]
+name = "vs-torch-utils"
+version = "0.1.0"
+description = "Personal PyTorch toolkit — reusable utilities for model building, quantization, training callbacks, and visualizations."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+dependencies = [
+    "torch",
+    "lightning",
+    "pydantic",
+    "torchao",
+]
+
+[dependency-groups]
+dev = [
+    "pytest",
+    "ruff",
+    "pyrefly",
+    "torchvision",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/vs_torch_utils"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
